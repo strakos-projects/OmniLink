@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Proj_OmniLink (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Proj_OmniLink (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

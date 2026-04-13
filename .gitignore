@@ -1,0 +1,18 @@
+﻿# === .NET / Visual Studio ===
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.shadow-context.local.txt
+AI_Output.txt
+# === WinUI 3 / MSIX ===
+AppPackages/
+BundleArtifacts/
+*_TemporaryKey.pfx
+
+# === Lokální nástroje (ShadowCoder) ===
+.shadow-context.local.txt
+AI_Output.txt

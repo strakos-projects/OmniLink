@@ -1,0 +1,135 @@
+<Window
+    x:Class="Proj_OmniLink.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Proj_OmniLink"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="OmniLink">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+        <NavigationView x:Name="MainNavigation" IsBackButtonVisible="Collapsed" PaneDisplayMode="Left" SelectionChanged="MainNavigation_SelectionChanged">
+            <NavigationView.MenuItems>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem x:Name="AddNodeBtn" Content="Přidat Omni Node" Tapped="AddNodeBtn_Tapped">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE710;"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="24,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="UpButton" Grid.Column="0" Background="Transparent" BorderThickness="0" Margin="0,0,12,0" Click="UpButton_Click" IsEnabled="False">
+                            <FontIcon Glyph="&#xE72B;" FontSize="14"/>
+                        </Button>
+
+                        <TextBlock x:Name="CurrentPathText" Grid.Column="1" Text="Vyberte disk nebo server z menu vlevo..." VerticalAlignment="Center" Style="{ThemeResource SubtitleTextBlockStyle}" FontWeight="SemiBold"/>
+
+                        <Button Grid.Column="2" Background="Transparent" BorderThickness="0" CornerRadius="4">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE72C;" FontSize="14"/>
+                                <TextBlock Text="Aktualizovat"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <ListView x:Name="FilesListView" Grid.Row="1" Margin="24,12,24,0" SelectionMode="Extended" DoubleTapped="FilesListView_DoubleTapped" Tapped="FilesListView_Tapped">
+
+                    <ListView.ContextFlyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem x:Name="PasteMenuItem" Text="Vložit" Icon="Paste" IsEnabled="False" Click="PasteMenuFlyoutItem_Click" />
+                            <MenuFlyoutItem Text="Nová složka" Icon="Add" Click="NewFolderMenuFlyoutItem_Click" />
+                        </MenuFlyout>
+                    </ListView.ContextFlyout>
+
+                    <ListView.Header>
+                        <Border BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Margin="12,0,0,12" Padding="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Název" Grid.Column="1" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="Velikost" Grid.Column="2" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="Datum změny" Grid.Column="3" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            </Grid>
+                        </Border>
+                    </ListView.Header>
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:OmniFile">
+                            <Grid Margin="0,4" Background="Transparent" RightTapped="FileItem_RightTapped">
+
+                                <Grid.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Kopírovat" Icon="Copy" Click="CopyMenuFlyoutItem_Click" />
+                                        <MenuFlyoutItem Text="Přejmenovat" Icon="Rename" Click="RenameMenuFlyoutItem_Click" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem Text="Odstranit" Icon="Delete" Foreground="Red" Click="DeleteMenuFlyoutItem_Click" />
+                                    </MenuFlyout>
+                                </Grid.ContextFlyout>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="32"/>
+                                    <ColumnDefinition Width="300"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <FontIcon Glyph="{x:Bind IconGlyph}" Grid.Column="0" Foreground="#EBC05B"/>
+                                <TextBlock Text="{x:Bind Name}" Grid.Column="1" VerticalAlignment="Center"/>
+                                <TextBlock Text="{x:Bind FormattedSize}" Grid.Column="2" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="{x:Bind FormattedDate}" Grid.Column="3" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+
+                <Border Grid.Row="2" Background="{ThemeResource LayerFillColorAltBrush}" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0" Padding="24,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Ellipse x:Name="StatusIndicator" Grid.Column="0" Width="8" Height="8" Fill="#808080" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBlock x:Name="StatusText" Grid.Column="1" Text="Připraven" VerticalAlignment="Center" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <ProgressBar x:Name="TransferProgress" Grid.Column="2" Width="150" Value="0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+        </NavigationView>
+
+        <ContentDialog x:Name="NodeEditorDialog" Title="Nový Omni Node" PrimaryButtonText="Uložit a Připojit" CloseButtonText="Zrušit" DefaultButton="Primary">
+            <StackPanel Spacing="12" Width="320">
+                <TextBox x:Name="InputNodeName" Header="Název (např. Produkce strakos.dev)" PlaceholderText="Můj Server"/>
+                <TextBox x:Name="InputHost" Header="Host / IP Adresa" PlaceholderText="ftp.domena.cz"/>
+                <TextBox x:Name="InputUser" Header="Uživatelské jméno"/>
+                <PasswordBox x:Name="InputPassword" Header="Heslo"/>
+                <NumberBox x:Name="InputPort" Header="Port" Value="21" SpinButtonPlacementMode="Compact"/>
+            </StackPanel>
+        </ContentDialog>
+    </Grid>
+</Window>
